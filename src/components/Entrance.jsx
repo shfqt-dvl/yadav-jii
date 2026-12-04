@@ -1,5 +1,5 @@
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import "./Entrance.css";
 
 const CORRECT_PASSWORD = "0512";
@@ -9,12 +9,32 @@ function Entrance({ onEnter }) {
     const [unlocked, setUnlocked] = useState(false);
     const [error, setError] = useState("");
 
+    const gateAudioRef = useRef(null);
+    const audioPlayedRef = useRef(false);
+
     const handleUnlock = (e) => {
         e.preventDefault();
 
         if (password.trim() === CORRECT_PASSWORD) {
             setError("");
             setUnlocked(true);
+
+            // Play audio only once after the curtain opens
+            if (!audioPlayedRef.current) {
+                audioPlayedRef.current = true;
+
+                setTimeout(() => {
+                    const audio = gateAudioRef.current;
+
+                    if (audio) {
+                        audio.currentTime = 0;
+
+                        audio.play().catch((err) => {
+                            console.log("Audio playback failed:", err);
+                        });
+                    }
+                }, 1600);
+            }
         } else {
             setPassword("");
             setError("Incorrect password. Please try again.");
@@ -29,7 +49,14 @@ function Entrance({ onEnter }) {
     return (
         <section className="entrance">
 
-            {/* YOUR ORIGINAL ENTRANCE VIDEO */}
+            {/* PASSWORD UNLOCK AUDIO */}
+            <audio
+                ref={gateAudioRef}
+                src="/faah.mp3"
+                preload="auto"
+            />
+
+            {/* ENTRANCE VIDEO */}
             <video
                 className="entrance-video"
                 autoPlay
@@ -95,18 +122,19 @@ function Entrance({ onEnter }) {
                 </div>
             </div>
 
-            {/* DARK RED CURTAIN */}
+            {/* LEFT CURTAIN */}
             <div
                 className={`entrance-curtain curtain-left ${unlocked ? "curtain-open" : ""
                     }`}
             />
 
+            {/* RIGHT CURTAIN */}
             <div
                 className={`entrance-curtain curtain-right ${unlocked ? "curtain-open" : ""
                     }`}
             />
 
-            {/* INVISIBLE CLICK AREA OVER THE REAL WOODEN POSTER */}
+            {/* POSTER CLICK AREA */}
             <button
                 type="button"
                 className={`poster-hotspot ${unlocked ? "poster-hotspot-active" : ""
