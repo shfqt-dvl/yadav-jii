@@ -1,0 +1,219 @@
+.welcome-section {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+
+    overflow: hidden;
+    isolation: isolate;
+    background: #10130e;
+
+    display: flex;
+    align-items: center;
+}
+
+.welcome-video {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+
+    z-index: -2;
+
+    transform: scale(var(--welcome-zoom, 1));
+    transform-origin: center center;
+
+    will-change: transform;
+}
+
+.welcome-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+
+    pointer-events: none;
+
+    background:
+        linear-gradient(90deg,
+            rgba(7, 13, 9, 0.58),
+            rgba(7, 13, 9, 0.22) 55%,
+            rgba(7, 13, 9, 0.08)),
+        linear-gradient(0deg,
+            rgba(0, 0, 0, 0.35),
+            transparent 45%);
+}
+
+.welcome-content {
+    position: relative;
+    z-index: 2;
+
+    width: min(90%, 850px);
+    margin-left: clamp(25px, 10vw, 150px);
+
+    color: rgba(255, 255, 255, 0.9);
+
+    transform: scale(var(--welcome-content-zoom, 1));
+    transform-origin: left center;
+
+    animation: welcomeFloat 5s ease-in-out infinite;
+
+    will-change: transform;
+}
+
+.welcome-eyebrow {
+    display: block;
+    margin-bottom: 25px;
+
+    color: rgba(232, 201, 145, 0.82);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 4px;
+}
+
+.welcome-content h1 {
+    margin: 0;
+
+    color: rgba(255, 253, 247, 0.91);
+    font-size: clamp(43px, 7vw, 88px);
+    font-weight: 850;
+    line-height: 1.03;
+    letter-spacing: -2.5px;
+
+    text-shadow: 0 4px 30px rgba(0, 0, 0, 0.25);
+}
+
+.welcome-content h1 span {
+    display: block;
+    color: rgba(232, 201, 145, 0.88);
+}
+
+.welcome-content p {
+    max-width: 430px;
+    margin: 25px 0 0;
+    padding: 8px 0 8px 15px;
+
+    border-left: 1px solid rgba(232, 201, 145, 0.45);
+
+    color: rgba(255, 255, 255, 0.58);
+    font-size: clamp(13px, 1.3vw, 16px);
+    font-weight: 300;
+    line-height: 1.9;
+
+    backdrop-filter: blur(3px);
+}
+
+.welcome-bottom {
+    position: absolute;
+    bottom: 25px;
+    left: 0;
+    width: 100%;
+
+    text-align: center;
+
+    color: rgba(255, 255, 255, 0.35);
+    font-size: 8px;
+    letter-spacing: 4px;
+}
+
+@keyframes welcomeFloat {
+
+    0%,
+    100% {
+        translate: 0 0;
+    }
+
+    50% {
+        translate: 0 -10px;
+    }
+}
+
+@media (max-width: 600px) {
+    .welcome-video {
+        object-position: 58% center;
+    }
+
+    .welcome-overlay {
+        background:
+            linear-gradient(90deg,
+                rgba(5, 10, 7, 0.58),
+                rgba(5, 10, 7, 0.2)),
+            linear-gradient(0deg,
+                rgba(0, 0, 0, 0.42),
+                transparent 55%);
+    }
+
+    .welcome-content {
+        width: 88%;
+        margin: 0 auto;
+    }
+
+    .welcome-eyebrow {
+        font-size: 8px;
+        letter-spacing: 2px;
+        margin-bottom: 20px;
+    }
+
+    .welcome-content h1 {
+        font-size: clamp(42px, 11vw, 60px);
+        letter-spacing: -1.5px;
+    }
+
+    .welcome-content p {
+        max-width: 320px;
+        font-size: 12px;
+        margin-top: 20px;
+    }
+
+    .welcome-bottom {
+        font-size: 7px;
+        letter-spacing: 2px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .welcome-content {
+        animation: none;
+    }
+}
+
+/* MOVING BOARD IMAGE */
+
+.tracked-board-overlay {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* VIDEO PAUSE / RESUME HINT */
+
+.video-tap-hint {
+    position: absolute;
+    z-index: 20;
+    right: 18px;
+    bottom: 18px;
+    padding: 8px 12px;
+
+    border: 1px solid rgba(255, 255, 255, .28);
+    border-radius: 30px;
+
+    background: rgba(0, 0, 0, .28);
+    color: rgba(255, 255, 255, .78);
+
+    font-size: 9px;
+    letter-spacing: 1.5px;
+
+    pointer-events: none;
+    backdrop-filter: blur(8px);
+}
+
+.media-paused .video-tap-hint {
+    background: rgba(0, 0, 0, .55);
+    color: white;
+}

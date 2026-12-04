@@ -1,0 +1,185 @@
+.billboard-scene {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    overflow: hidden;
+    isolation: isolate;
+    background: #10130e;
+}
+
+/* NEW BACKGROUND */
+
+.billboard-background {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    background-image: url("/memory.png");
+    background-size: 100% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    z-index: 1;
+}
+
+/* FULL BILLBOARD SCREEN */
+
+.billboard-screen {
+    position: absolute;
+
+    /*
+       Starting screen coordinates
+       calibrated for the new memory.png image
+    */
+
+    left: 11.8%;
+    top: 13.8%;
+
+    width: 50.8%;
+    height: 44%;
+
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 0;
+    padding: 0;
+    margin: 0;
+
+    background: #000;
+
+    overflow: hidden;
+    z-index: 2;
+
+    box-sizing: border-box;
+
+    /*
+       Match the billboard's tilted top edge.
+       The wooden outer frame stays visible.
+    */
+    clip-path: polygon(0 0,
+            100% 22%,
+            100% 100%,
+            0 98%);
+
+    transform-origin: top left;
+}
+
+/* EACH VIDEO PANEL */
+
+.billboard-video-panel {
+    position: relative;
+
+    min-width: 0;
+    min-height: 0;
+
+    width: 100%;
+    height: 100%;
+
+    overflow: hidden;
+    background: #000;
+}
+
+/* VIDEO FULL COVER */
+
+.billboard-video {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+
+    border: 0;
+    outline: none;
+
+    background: #000;
+}
+
+/* NAVIGATION ARROWS */
+
+.billboard-arrow {
+    position: absolute;
+    top: 34%;
+
+    width: 38px;
+    height: 48px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #fff;
+    font-size: 36px;
+    line-height: 1;
+
+    background: rgba(10, 10, 10, 0.8);
+    border: 1px solid rgba(255, 220, 160, 0.8);
+    border-radius: 6px;
+
+    cursor: pointer;
+    z-index: 5;
+
+    transition:
+        background 0.25s ease,
+        transform 0.25s ease;
+}
+
+.billboard-arrow:hover {
+    background: #a66b2b;
+    transform: scale(1.08);
+}
+
+.billboard-arrow-left {
+    left: 8%;
+}
+
+.billboard-arrow-right {
+    right: 34%;
+}
+
+/* MEMORY INDICATOR */
+
+.billboard-video-info {
+    position: absolute;
+
+    right: 7%;
+    bottom: 4%;
+
+    z-index: 3;
+
+    color: #fff;
+    font-size: 11px;
+    letter-spacing: 3px;
+
+    text-shadow: 0 2px 8px #000;
+    pointer-events: none;
+}
+
+/* TABLET AND MOBILE */
+
+@media (max-width: 768px) {
+    .billboard-screen {
+        left: 11.8%;
+        top: 13.8%;
+
+        width: 50.8%;
+        height: 44%;
+    }
+
+    .billboard-arrow {
+        width: 27px;
+        height: 35px;
+        font-size: 25px;
+    }
+
+    .billboard-video-info {
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
+}

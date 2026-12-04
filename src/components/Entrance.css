@@ -1,0 +1,283 @@
+.entrance {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    height: 100svh;
+    overflow: hidden;
+    background: #100d0c;
+    isolation: isolate;
+}
+
+/* ORIGINAL VIDEO */
+
+.entrance-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    z-index: -2;
+}
+
+.entrance-video-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: rgba(0, 0, 0, 0.18);
+    pointer-events: none;
+}
+
+/* CENTRED PASSWORD GATEWAY */
+
+.password-gateway {
+    position: absolute;
+    z-index: 10;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: min(90%, 440px);
+    padding: 7px;
+    border: 1px solid rgba(218, 183, 132, 0.8);
+    background: rgba(38, 28, 21, 0.88);
+    box-shadow:
+        0 0 0 5px rgba(218, 183, 132, 0.12),
+        0 20px 80px rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(14px);
+    transition:
+        opacity 0.3s ease,
+        transform 0.35s ease,
+        visibility 0.35s ease;
+}
+
+.gateway-inner {
+    padding: 36px 30px;
+    border: 1px solid rgba(218, 183, 132, 0.35);
+    text-align: center;
+}
+
+.gateway-star {
+    display: block;
+    color: #d8b47e;
+    font-size: 26px;
+    margin-bottom: 12px;
+}
+
+.gateway-eyebrow {
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: #d6b17d;
+}
+
+.gateway-inner h1 {
+    margin: 17px 0 12px;
+    font-size: clamp(28px, 4vw, 39px);
+    line-height: 1.12;
+    font-weight: 800;
+    color: #fffaf2;
+}
+
+.gateway-inner>p {
+    margin: 0 auto 24px;
+    max-width: 310px;
+    color: rgba(255, 255, 255, 0.55);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.gateway-inner form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.gateway-inner label {
+    color: #d8b47e;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.gateway-inner input {
+    width: 100%;
+    height: 46px;
+    padding: 0 14px;
+    text-align: center;
+    color: #fff;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    outline: none;
+}
+
+.gateway-inner input:focus {
+    border-color: #d8b47e;
+}
+
+.gateway-inner input::placeholder {
+    color: rgba(255, 255, 255, 0.4);
+}
+
+.gateway-inner button {
+    height: 47px;
+    border: 1px solid #b18b60;
+    background: #701d24;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    cursor: pointer;
+}
+
+.gateway-inner button:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
+.gateway-inner button span {
+    margin-left: 8px;
+}
+
+.password-error {
+    color: #ff9b9b;
+    font-size: 11px;
+    margin: 0;
+}
+
+.gateway-footer {
+    display: block;
+    margin-top: 22px;
+    color: rgba(218, 183, 132, 0.65);
+    font-size: 8px;
+    letter-spacing: 2px;
+}
+
+/* PASSWORD BOX DISAPPEARS */
+
+.gateway-hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translate(-50%, -50%) scale(0.94);
+}
+
+/* RED CURTAIN */
+
+.entrance-curtain {
+    position: absolute;
+    z-index: 8;
+    top: 0;
+    width: 50%;
+    height: 100%;
+    background:
+        repeating-linear-gradient(90deg,
+            rgba(0, 0, 0, 0.2) 0 12px,
+            rgba(255, 255, 255, 0.04) 13px 23px,
+            transparent 24px 40px),
+        linear-gradient(90deg,
+            #310b10,
+            #781e27,
+            #430d14);
+    box-shadow: inset 0 0 45px rgba(0, 0, 0, 0.5);
+    transition: transform 2s cubic-bezier(0.7, 0, 0.2, 1);
+}
+
+.curtain-left {
+    left: 0;
+    border-right: 2px solid rgba(218, 183, 132, 0.4);
+}
+
+.curtain-right {
+    right: 0;
+    border-left: 2px solid rgba(218, 183, 132, 0.4);
+}
+
+.curtain-left.curtain-open {
+    transform: translateX(-101%);
+}
+
+.curtain-right.curtain-open {
+    transform: translateX(101%);
+}
+
+/* INVISIBLE POSTER HOTSPOT */
+
+.poster-hotspot {
+    position: absolute;
+
+    /* Adjust these after checking the actual video frame */
+    top: 30%;
+    right: 3%;
+    width: 27%;
+    height: 40%;
+
+    z-index: 5;
+    border: 0;
+    padding: 0;
+    background: transparent;
+    cursor: pointer;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.poster-hotspot-active {
+    pointer-events: auto;
+}
+
+.poster-hotspot:focus-visible {
+    outline: 2px dashed rgba(255, 255, 255, 0.7);
+    outline-offset: 4px;
+}
+
+/* BOTTOM TEXT */
+
+.entrance-bottom {
+    position: absolute;
+    z-index: 9;
+    bottom: 22px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    color: rgba(255, 255, 255, 0.65);
+    font-size: 9px;
+    letter-spacing: 3px;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+    .gateway-inner {
+        padding: 28px 19px;
+    }
+
+    .gateway-inner h1 {
+        font-size: 31px;
+    }
+
+    .gateway-eyebrow {
+        font-size: 8px;
+        letter-spacing: 2px;
+    }
+
+    .gateway-inner>p {
+        font-size: 11px;
+    }
+
+    .poster-hotspot {
+        top: 32%;
+        right: 2%;
+        width: 35%;
+        height: 32%;
+    }
+
+    .entrance-bottom {
+        font-size: 7px;
+        letter-spacing: 2px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .entrance-curtain,
+    .password-gateway {
+        transition-duration: 0.01ms;
+    }
+}
